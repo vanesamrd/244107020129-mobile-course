@@ -18,14 +18,15 @@ Yang benar-benar dilakukan:
 - Memasang APK release di emulator Pixel 9 (Android 17) dan membuat catatan sebagai uji alur utama.
 - Menambahkan dependensi Firebase serta lapisan telemetry untuk Crashlytics dan Analytics.
 - Menemukan dan memperbaiki overflow empty state pada kandidat `+2` sebelum distribusi.
+- Menambahkan template release signing (`key.properties.example`) dan dukungan signing di CI.
 
 Yang belum dapat dilakukan:
 
 - Menghubungkan project Firebase dan memverifikasi dashboard Crashlytics/Analytics (tidak ada project/kredensial).
 - Distribusi Internal testing/Firebase App Distribution ke tester eksternal (tidak ada akses akun).
-- Release signing produksi (masih debug key).
+- Release signing produksi (template sudah ada, keystore dan secrets belum dibuat).
 
-Laporan lengkap, temuan, keputusan, refleksi, dan langkah lanjutan ada di [`docs/release-report.md`](docs/release-report.md).
+Laporan lengkap, temuan, keputusan, refleksi, dan langkah lanjutan ada di [`docs/release-report.md`](docs/release-report.md). Panduan signing ada di [`docs/signing-setup.md`](docs/signing-setup.md).
 
 ## Struktur folder
 
@@ -35,6 +36,7 @@ Laporan lengkap, temuan, keputusan, refleksi, dan langkah lanjutan ada di [`docs
 ├── docs/
 │   ├── release-report.md              # Laporan rilis beta lengkap
 │   ├── ai-log.md                      # Penggunaan AI dan cara verifikasinya
+│   ├── signing-setup.md               # Template release signing dan secrets CI
 │   └── evidence/
 │       ├── device-and-build.txt
 │       ├── integration-test-1.0.1+3.log
@@ -58,6 +60,8 @@ Laporan lengkap, temuan, keputusan, refleksi, dan langkah lanjutan ada di [`docs
 - `lib/features/notes/presentation/widgets/empty_state_widget.dart`: perbaikan overflow.
 - `test/telemetry_test.dart`: 3 test baru.
 - `analysis_options.yaml`: exclude `build/**`.
+- `android/key.properties.example` dan `android/app/build.gradle.kts`: template release signing dengan fallback debug.
+- `.github/workflows/flutter-ci.yml`: signing opsional dari GitHub Actions secrets.
 
 ## Cara mereproduksi
 

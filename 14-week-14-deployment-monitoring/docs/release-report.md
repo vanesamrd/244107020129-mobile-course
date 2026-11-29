@@ -24,7 +24,7 @@ Basis commit : `65b0f32` (`docs(week-13): add CI run screenshots as evidence`) +
 | Integration test alur tambah/cari/hapus | Lulus setelah perbaikan | Lanjut |
 | Crashlytics + Analytics | Kode siap, **belum terhubung ke project Firebase** | **Tahan** klaim monitoring |
 | Distribusi Internal testing / Firebase App Distribution | **Belum dilakukan** (tidak ada akses akun) | Tahan perluasan beta |
-| Signing release | Masih **debug key** | Tahan rilis publik |
+| Signing release | Template tersedia, artefak uji masih **debug key** | Tahan rilis publik sampai keystore/secrets diisi |
 
 **Keputusan rilis:** kandidat **layak dilanjutkan untuk pengujian internal teknis**, tetapi **belum boleh diperluas** ke tester eksternal atau publik sampai Firebase terkonfigurasi, release signing disiapkan, dan umpan balik tester nyata dikumpulkan.
 
@@ -111,9 +111,21 @@ Artinya build masih memakai **debug key**. Ini blocker untuk rilis publik.
 ### 3.4 CI
 
 - Pipeline Week 13 terakhir sukses pada run `44975452199`, commit `ae3adfa`.
-- Perubahan Week 14 **belum di-push**, sehingga CI GitHub **belum dijalankan ulang** untuk working tree ini.
+- Perubahan Week 14 sudah di-commit lokal, tetapi **belum di-push**, sehingga CI GitHub **belum dijalankan ulang** untuk commit tersebut.
 - Pemeriksaan lokal di atas setara dengan langkah CI (format, analyze, test, build APK/AAB).
 - Jangan mengklaim CI sukses untuk commit yang belum ada.
+
+### 3.5 Template signing dan CI
+
+- Ditambahkan `android/key.properties.example` dan pembacaan `key.properties` pada `android/app/build.gradle.kts`.
+- Jika `key.properties` ada, build release memakai signing produksi; jika tidak, build memakai debug fallback.
+- Workflow CI sekarang dapat membuat `key.properties` dan keystore dari secrets:
+  - `ANDROID_KEYSTORE_BASE64`
+  - `ANDROID_KEYSTORE_PASSWORD`
+  - `ANDROID_KEY_PASSWORD`
+  - `ANDROID_KEY_ALIAS`
+- Selama secrets belum diisi, CI tetap build dengan debug fallback dan mencetak mode signing tanpa membocorkan nilai secret.
+- Panduan lengkap: [`signing-setup.md`](signing-setup.md).
 
 ---
 
@@ -274,13 +286,14 @@ Ini contoh nyata mengapa build yang sukses belum tentu layak rilis: masalah hany
 | Keputusan | Tahan klaim monitoring dan perluasan beta |
 | Tindak lanjut | Selesaikan langkah pada bagian 5.3, lalu ulangi verifikasi |
 
-### F-03 – Release masih debug signing (terbuka)
+### F-03 – Release masih debug signing (template siap, keystore belum)
 
 | Item | Keterangan |
 |---|---|
 | Dampak | Tidak layak untuk Play Store; kunci dapat disalahgunakan |
 | Keputusan | Tahan rilis publik |
-| Tindak lanjut | Buat keystore produksi, simpan di secret manager/CI secrets, konfigurasi `signingConfigs.release`, lalu verifikasi dengan `apksigner` |
+| Status | Template `key.properties.example`, `signingConfigs.release` kondisional, dan dukungan secrets CI sudah ditambahkan |
+| Tindak lanjut | Buat keystore produksi, isi GitHub Actions secrets, build ulang, lalu verifikasi dengan `apksigner` agar certificate DN bukan `CN=Android Debug` |
 
 ### F-04 – Belum ada tester eksternal (terbuka)
 
@@ -377,6 +390,6 @@ Isi catatan, judul, ID database, identitas pengguna, kredensial, token, API key,
 1. Commit perubahan Week 14 dan buat tag `v1.0.1` setelah review.
 2. Jalankan ulang CI pada commit final dan simpan bukti run.
 3. Hubungkan project Firebase dan verifikasi Crashlytics/Analytics.
-4. Siapkan release keystore dan signing config produksi.
+4. Buat keystore produksi dan isi secrets signing CI (template sudah tersedia di [`signing-setup.md`](signing-setup.md)).
 5. Distribusikan ke Internal testing atau Firebase App Distribution dengan tester terbatas.
 6. Kumpulkan laporan tester, triage crash, dan putuskan perluasan berikutnya berdasarkan bukti.
