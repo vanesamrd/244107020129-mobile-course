@@ -1,0 +1,238 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 85.0.0 (111.0.0 available)
+  analyzer 7.6.0 (14.7.0 available)
+  analyzer_plugin 0.13.4 (0.14.20 available)
+  build 2.5.4 (5.0.0 available)
+  build_config 1.1.2 (1.4.0 available)
+  build_resolvers 2.5.4 (3.0.4 available)
+  build_runner 2.5.4 (2.17.1 available)
+  build_runner_core 9.1.2 (9.3.2 available)
+  built_collection 5.1.2 (6.0.0 available)
+  built_value 8.13.0 (8.13.1 available)
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.2.1 (2.2.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  custom_lint_core 0.7.5 (0.8.2 available)
+  custom_lint_visitor 1.0.0+7.7.0 (1.0.0+9.0.0 available)
+  dart_style 3.1.1 (3.1.14 available)
+  flutter_lints 5.0.0 (6.0.0 available)
+  flutter_riverpod 2.6.1 (3.5.0 available)
+  flutter_secure_storage 9.2.4 (11.2.0 available)
+  flutter_secure_storage_linux 1.2.3 (3.0.3 available)
+  flutter_secure_storage_macos 3.1.3 (4.0.0 available)
+  flutter_secure_storage_platform_interface 1.1.2 (2.1.1 available)
+  flutter_secure_storage_web 1.2.1 (2.1.1 available)
+  flutter_secure_storage_windows 3.1.2 (4.2.2 available)
+  frontend_server_client 4.1.0 (4.2.0 available)
+  hooks 2.0.2 (2.2.0 available)
+  jni 1.1.1 (1.2.1 available)
+  jni_flutter 1.0.4+1 (1.1.0 available)
+  js 0.6.7 (0.7.2 available)
+  lints 5.1.1 (6.1.0 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.0 (1.19.0 available)
+  objective_c 9.5.0 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  record_use 0.6.0 (1.1.1 available)
+  riverpod 2.6.1 (3.5.0 available)
+  riverpod_analyzer_utils 0.5.10 (1.0.0 available)
+  riverpod_annotation 2.6.1 (4.0.8 available)
+  riverpod_generator 2.6.5 (4.0.10 available)
+  source_gen 2.0.0 (4.3.1 available)
+  sqflite 2.4.5 (2.4.6 available)
+  sqflite_android 2.4.5 (2.4.6 available)
+  sqflite_common 2.5.14 (2.5.17 available)
+  sqflite_darwin 2.4.4+1 (2.4.6 available)
+  sqflite_platform_interface 2.4.3 (2.4.4 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  synchronized 3.5.0 (3.6.1+1 available)
+  test_api 0.7.11 (0.7.15 available)
+  vector_math 2.2.0 (2.4.4 available)
+  web 1.1.1 (1.1.2 available)
+  win32 5.15.0 (6.4.0 available)
+Got dependencies!
+52 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading <repo>/10-week-10-ai-feature-integration/integration_test/app_test.dart
+Running Gradle task 'assembleDebug'...                             19,3s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          855ms
+00:00 +0: pengguna dapat menambah, mencari, dan menghapus catatan
+Telemetry: Firebase tidak aktif: PlatformException(Exception, java.lang.Exception: Failed to load FirebaseOptions from resource. Check that you have defined values.xml correctly., Cause: null, Stacktrace: java.lang.Exception: Failed to load FirebaseOptions from resource. Check that you have defined values.xml correctly.
+	at io.flutter.plugins.firebase.core.FlutterFirebaseCorePlugin.optionsFromResource$lambda$0(FlutterFirebaseCorePlugin.kt:184)
+	at io.flutter.plugins.firebase.core.FlutterFirebaseCorePlugin$$ExternalSyntheticLambda5.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:1569)
+, null)
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 19 pixels on the bottom.
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#34bdc DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#d1a72(DEFUNCT) ←
+    SingleChildRenderObjectElement#73bd8(DEFUNCT) ← SingleChildRenderObjectElement#461e2(DEFUNCT) ←
+    SingleChildRenderObjectElement#f8cdb(DEFUNCT) ← StatefulElement#f8ea4(DEFUNCT) ←
+    SingleChildRenderObjectElement#eb272(DEFUNCT) ← StatefulElement#2b676(DEFUNCT) ←
+    SingleChildRenderObjectElement#5037b(DEFUNCT) ← StatelessElement#445a7(DEFUNCT)
+  parentData: offset=Offset(40.0, 0.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=331.4, 0.0<=h<=227.8)
+  size: Size(236.1, 227.8)
+  direction: vertical
+  mainAxisAlignment: center
+  mainAxisSize: max
+  crossAxisAlignment: center
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 19 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column
+  Column:file://<repo>/10-week-10-ai-feature-integration/lib/features/notes/presentation/widgets/empty_state_widget.dart:55:20
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#c60f7 relayoutBoundary=up2 OVERFLOWING:
+  creator: Column ← Padding ← Center-[<'empty_state'>] ← FractionalTranslation ← SlideTransition ←
+    FadeTransition ← EmptyStateWidget ← _SliverFillRemainingWithScrollable ← SliverFillRemaining ←
+    Viewport ← IgnorePointer-[GlobalKey#81812] ← Semantics ← ⋯
+  parentData: offset=Offset(40.0, 0.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=331.4, 0.0<=h<=213.0)
+  size: Size(236.1, 213.0)
+  direction: vertical
+  mainAxisAlignment: center
+  mainAxisSize: max
+  crossAxisAlignment: center
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5049:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5063:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5174:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4242:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4161:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4140:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2943:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1270:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     TestWidgetsFlutterBinding._runTest.<anonymous closure> (package:flutter_test/src/binding.dart:1779:24)
+#12     FlutterError.reportError (package:flutter/src/foundation/assertions.dart:1193:14)
+#13     DebugOverflowIndicatorMixin._reportOverflow (package:flutter/src/rendering/debug_overflow_indicator.dart:259:18)
+#14     DebugOverflowIndicatorMixin.paintOverflowIndicator (package:flutter/src/rendering/debug_overflow_indicator.dart:329:7)
+#15     RenderFlex.paint.<anonymous closure> (package:flutter/src/rendering/flex.dart:1449:7)
+#16     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1457:6)
+#17     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3568:7)
+#18     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#19     RenderShiftedBox.paint (package:flutter/src/rendering/shifted_box.dart:98:15)
+#20     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3568:7)
+#21     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#22     RenderShiftedBox.paint (package:flutter/src/rendering/shifted_box.dart:98:15)
+#23     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3568:7)
+#24     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#25     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#26     RenderFractionalTranslation.paint (package:flutter/src/rendering/proxy_box.dart:3138:13)
+#27     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3568:7)
+#28     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#29     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#30     RenderAnimatedOpacityMixin.paint (package:flutter/src/rendering/proxy_box.dart:1079:11)
+#31     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3568:7)
+#32     PaintingContext._repaintCompositedChild (package:flutter/src/rendering/object.dart:180:11)
+#33     PaintingContext.repaintCompositedChild (package:flutter/src/rendering/object.dart:125:5)
+#34     PaintingContext._compositeChild (package:flutter/src/rendering/object.dart:276:7)
+#35     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:257:7)
+#36     RenderSliverSingleBoxAdapter.paint (package:flutter/src/rendering/sliver.dart:2070:15)
+#37     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3568:7)
+#38     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#39     RenderViewportBase._paintContents (package:flutter/src/rendering/viewport.dart:999:17)
+#40     PaintingContext.pushLayer (package:flutter/src/rendering/object.dart:522:12)
+#41     PaintingContext.pushClipRect (package:flutter/src/rendering/object.dart:589:7)
+#42     RenderViewportBase.paint (package:flutter/src/rendering/viewport.dart:974:38)
+#43     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3568:7)
+#44     PaintingContext._repaintCompositedChild (package:flutter/src/rendering/object.dart:180:11)
+#45     PaintingContext.repaintCompositedChild (package:flutter/src/rendering/object.dart:125:5)
+#46     PipelineOwner.flushPaint (package:flutter/src/rendering/object.dart:1325:31)
+#47     PipelineOwner.flushPaint (package:flutter/src/rendering/object.dart:1335:15)
+#48     RendererBinding.drawFrame (package:flutter/src/rendering/binding.dart:645:23)
+#49     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1573:13)
+#50     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:509:5)
+#51     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#52     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#53     LiveTestWidgetsFlutterBinding.handleDrawFrame (package:flutter_test/src/binding.dart:2811:13)
+#54     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1198:5)
+#58     _invoke (dart:ui/hooks.dart:425:10)
+#59     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:447:5)
+#60     _drawFrame (dart:ui/hooks.dart:395:31)
+(elided 3 frames from dart:async)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5049:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5063:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5174:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4242:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4161:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4140:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2939:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1307:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     TestWidgetsFlutterBinding._runTest.<anonymous closure> (package:flutter_test/src/binding.dart:1779:24)
+#12     FlutterError.reportError (package:flutter/src/foundation/assertions.dart:1193:14)
+#13     DebugOverflowIndicatorMixin._reportOverflow (package:flutter/src/rendering/debug_overflow_indicator.dart:259:18)
+#14     DebugOverflowIndicatorMixin.paintOverflowIndicator (package:flutter/src/rendering/debug_overflow_indicator.dart:329:7)
+#15     RenderFlex.paint.<anonymous closure> (package:flutter/src/rendering/flex.dart:1449:7)
+#16     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1457:6)
+#17     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3568:7)
+#18     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#19     RenderShiftedBox.paint (package:flutter/src/rendering/shifted_box.dart:98:15)
+00:07 +0 -1: pengguna dapat menambah, mencari, dan menghapus catatan [E]
+  Test failed. See exception logs above.
+  The test description was: pengguna dapat menambah, mencari, dan menghapus catatan
+
+00:07 +0 -1: (tearDownAll)
+00:07 +0 -1: Some tests failed.
+
+Failing tests:
+  <repo>/10-week-10-ai-feature-integration/integration_test/app_test.dart: pengguna dapat menambah, mencari, dan menghapus catatan

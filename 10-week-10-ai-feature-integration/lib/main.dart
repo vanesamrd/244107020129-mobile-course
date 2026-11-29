@@ -4,17 +4,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/telemetry/telemetry_bootstrap.dart';
+import 'core/telemetry/telemetry_provider.dart';
 import 'features/notes/presentation/notes_screen.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await TelemetryBootstrap.initialize();
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.dark,
     ),
   );
-  runApp(const ProviderScope(child: NotesApp()));
+  runApp(
+    ProviderScope(
+      overrides: [
+        telemetryProvider.overrideWithValue(TelemetryBootstrap.instance),
+      ],
+      child: const NotesApp(),
+    ),
+  );
 }
 
 class NotesApp extends StatelessWidget {

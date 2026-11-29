@@ -247,3 +247,35 @@ flutter test integration_test/app_test.dart -d emulator-5554
 - `flutter analyze`: **No issues found**.
 - Coverage: **78,5% (694/884 baris)**.
 - Laporan lengkap: [`../12-week-12-testing-quality-assurance/README.md`](../12-week-12-testing-quality-assurance/README.md).
+
+---
+
+## 9. Implementasi Praktikum Week 14 – Deployment & Monitoring
+
+Praktikum Week 14 tetap memakai aplikasi ini sebagai satu-satunya sumber kode. Folder `14-week-14-deployment-monitoring` menyimpan laporan, artefak lokal, dan bukti pengujian.
+
+### Perubahan
+- Versi dinaikkan menjadi **`1.0.1+3`**.
+- Menambahkan `firebase_core`, `firebase_analytics`, dan `firebase_crashlytics`.
+- Menambahkan lapisan `lib/core/telemetry/`:
+  - `TelemetryBootstrap.initialize()` mencoba menghubungkan Firebase, menangani error fatal, dan kembali ke no-op bila konfigurasi belum tersedia.
+  - `telemetryProvider` default `NoopTelemetry`, sehingga unit/widget test tidak memerlukan Firebase.
+- Event Analytics non-sensitif:
+  - `note_created` dengan parameter `screen_name: notes_home`.
+  - `note_deleted` dengan parameter `screen_name: notes_home`.
+  - Judul, isi catatan, ID, email, token, dan API key tidak dikirim.
+- Memperbaiki overflow `EmptyStateWidget` pada layar pendek dengan `SingleChildScrollView`.
+- `analysis_options.yaml` mengecualikan `build/**` dari analyzer.
+
+### Hasil pemeriksaan
+- `flutter analyze --fatal-infos`: **No issues found**.
+- `flutter test`: **51 lulus** (48 test lama + 3 test telemetry).
+- `flutter build appbundle --release`: berhasil.
+- `flutter build apk --release`: berhasil.
+- Integration test di emulator: **1 lulus** setelah perbaikan overflow.
+- APK release `1.0.1+3` terpasang dan diuji di emulator Pixel 9 (Android 17).
+
+### Batasan
+- Project Firebase dan akses Play Console tidak tersedia, sehingga dashboard Crashlytics/Analytics belum diverifikasi dan distribusi eksternal belum dilakukan.
+- Build masih memakai **debug signing**.
+- Laporan lengkap: [`../14-week-14-deployment-monitoring/docs/release-report.md`](../14-week-14-deployment-monitoring/docs/release-report.md).

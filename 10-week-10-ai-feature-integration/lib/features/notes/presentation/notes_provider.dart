@@ -3,6 +3,8 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/telemetry/telemetry.dart';
+import '../../../core/telemetry/telemetry_provider.dart';
 import '../data/sqlite_notes_repository.dart';
 import '../domain/note.dart';
 import '../domain/notes_repository.dart';
@@ -46,11 +48,23 @@ class NotesNotifier extends AsyncNotifier<List<Note>> {
       color: color,
     );
     await ref.read(notesRepositoryProvider).save(note);
+    await ref
+        .read(telemetryProvider)
+        .logEvent(
+          TelemetryEvents.noteCreated,
+          parameters: const {'screen_name': 'notes_home'},
+        );
     await reload();
   }
 
   Future<void> deleteNote(int id) async {
     await ref.read(notesRepositoryProvider).delete(id);
+    await ref
+        .read(telemetryProvider)
+        .logEvent(
+          TelemetryEvents.noteDeleted,
+          parameters: const {'screen_name': 'notes_home'},
+        );
     await reload();
   }
 }

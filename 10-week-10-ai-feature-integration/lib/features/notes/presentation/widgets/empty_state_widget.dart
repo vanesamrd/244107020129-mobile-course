@@ -50,9 +50,10 @@ class _EmptyStateWidgetState extends State<EmptyStateWidget>
         position: _slideAnim,
         child: Center(
           key: const Key('empty_state'),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 40),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 // Illustration container

@@ -169,6 +169,7 @@ Artefak **`android-builds`** tersedia (74.420.196 byte / ±74,4 MB, belum kedalu
   - `1.0.1` = patch, karena Week 12–13 hanya menambah test, dokumentasi, dan pipeline tanpa perubahan fitur yang terlihat pengguna.
   - `+2` = build number dinaikkan satu untuk setiap unggahan baru.
 - Tag yang disarankan: `v1.0.1`, dibuat **setelah** commit lolos pemeriksaan CI, sehingga source, log pipeline, dan artefak dapat ditelusuri ke commit yang sama.
+- Realisasi Week 14: kandidat `1.0.1+2` ditolak karena overflow empty state pada perangkat uji, lalu diperbaiki dan dibangun ulang sebagai **`1.0.1+3`**. Lihat [`../14-week-14-deployment-monitoring/docs/release-report.md`](../14-week-14-deployment-monitoring/docs/release-report.md).
 
 ## 7. Risiko keamanan yang masih perlu ditangani
 

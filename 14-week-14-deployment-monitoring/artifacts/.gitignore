@@ -1,0 +1,3 @@
+# Release binaries are kept locally for the beta candidate, not committed.
+*.aab
+*.apk
