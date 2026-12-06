@@ -57,7 +57,67 @@ Kode (disamarkan):
 4. **"Obfuscation melindungi kredensial."**
    Ditolak. Obfuscation hanya menyulitkan pembacaan simbol. Karena itu tidak ada rahasia yang ditanamkan di binary; API key tetap di secure storage.
 
-## 5. Checklist verifikasi AI
+## 5. Refactoring Challenge
+
+Temuan berprioritas tinggi yang dipilih: **SEC-001 (API key pada query string URL)**.
+
+**Sebelum**
+
+```dart
+final uri = Uri.parse('$_apiUrl?key=$apiKey');
+final response = await _client.post(
+  uri,
+  headers: {'Content-Type': 'application/json'},
+  body: requestBody,
+);
+```
+
+**Sesudah**
+
+```dart
+final uri = Uri.parse(_apiUrl);
+final response = await _client.post(
+  uri,
+  headers: {
+    'Content-Type': 'application/json',
+    'x-goog-api-key': apiKey,
+  },
+  body: requestBody,
+);
+```
+
+**Mengapa temuan ini dipilih**
+
+- Dampak tinggi: key bocor = biaya dan akses tidak sah.
+- Perbaikan kecil dan terisolasi, tanpa mengubah alur bisnis.
+- Mudah diverifikasi: cukup periksa `Uri` dan header pada test.
+
+**Test verifikasi**
+
+```dart
+test('ask mengirim API key lewat header, bukan query string', () async {
+  // ... mock storage + http client ...
+  await aiService.ask('Halo');
+
+  expect(capturedUri!.queryParameters.containsKey('key'), isFalse);
+  expect(capturedUri.toString(), isNot(contains('AIzaSyFakeKey123')));
+  expect(capturedHeaders?['x-goog-api-key'], 'AIzaSyFakeKey123');
+});
+```
+
+**Hasil verifikasi**
+
+- Test lulus (`flutter test`, 60 test).
+- `flutter analyze --fatal-infos` bersih.
+- Build release berhasil; perilaku aplikasi di emulator tidak berubah.
+
+**Keputusan akhir**
+
+Perbaikan diterima karena menutup jalur kebocoran tanpa menambah dependensi baru. Alternatif "menyimpan key di backend" dicatat sebagai R-03 untuk arsitektur produksi, tetapi di luar scope refactor minggu ini.
+
+---
+
+## 6. Checklist verifikasi AI
 
 - [x] Temuan merujuk kode yang benar-benar ada pada versi saat ini.
 - [x] False positive diperiksa (mis. `grep` hanya menemukan nama konstanta, bukan nilai).
@@ -66,7 +126,7 @@ Kode (disamarkan):
 - [x] Perbaikan diuji dengan unit test dan build release.
 - [x] Tidak ada data sensitif di prompt, laporan, atau screenshot.
 
-## 6. Konteks yang tidak dikirim ke AI
+## 7. Konteks yang tidak dikirim ke AI
 
 - API key Gemini nyata atau key uji.
 - Email, NIK, nomor telepon, nama pengguna.
@@ -74,7 +134,7 @@ Kode (disamarkan):
 - URL privat, header otorisasi, payload request/response.
 - Screenshot yang belum disamarkan.
 
-## 7. Batasan
+## 8. Batasan
 
 - AI tidak dapat menjalankan emulator atau membaca hasil `run-as`; verifikasi perangkat dilakukan manual.
 - AI tidak mengetahui kebijakan institusi atau kewajiban hukum spesifik; kepatuhan UU PDP tetap ditinjau manusia.

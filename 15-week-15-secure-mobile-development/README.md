@@ -29,6 +29,8 @@ Yang benar-benar dilakukan pada minggu ini:
 8. Menambah **9 unit test keamanan** (redaksi + header + alur key sementara).
 9. Membangun APK release dengan obfuscation + split debug info dan memverifikasi manifest hasil build.
 10. Menjalankan demo storage pada emulator Android milik sendiri (data uji sintetis) dan menghapusnya setelah demo.
+11. Memperkuat higiene secrets di `.gitignore` dan memindai riwayat Git untuk key yang tidak sengaja ter-commit.
+12. Menulis refleksi yang menjawab empat pertanyaan modul pada `docs/reflection.md`.
 
 Hasil pemeriksaan terakhir:
 
@@ -51,6 +53,7 @@ Hasil pemeriksaan terakhir:
 │   ├── threat-model.md          # Aset, ancaman, kontrol, risiko awal
 │   ├── security-review.md       # Temuan, bukti, dampak, mitigasi, status
 │   ├── risk-register.md         # Risiko sisa dan keputusan menerima risiko
+│   ├── reflection.md            # Jawaban refleksi (4 pertanyaan modul)
 │   ├── ai-log.md                # Prompt AI, verifikasi, koreksi
 │   └── evidence/
 │       ├── analyze.log
@@ -79,6 +82,7 @@ Hasil pemeriksaan terakhir:
 | `lib/features/chat_screen.dart` | "Tes Koneksi" memakai `testApiKey()` tanpa menyimpan | M1 |
 | `android/app/src/main/AndroidManifest.xml` | `allowBackup=false`, `fullBackupContent=false`, `usesCleartextTraffic=false`, `networkSecurityConfig`, `INTERNET` | M8, M5 |
 | `android/app/src/main/res/xml/network_security_config.xml` | Baru: tolak cleartext, hanya CA sistem | M5 |
+| `.gitignore` | Abaikan `.env`, `key.properties`, `*.jks`, `*.keystore`, `google-services.json` | M1, M2 |
 | `test/security/redaction_test.dart` | Baru: 6 test redaksi | Verifikasi |
 | `test/ai_service_test.dart` | +3 test header/key sementara | Verifikasi |
 
@@ -124,5 +128,6 @@ adb shell run-as com.codelab.notes_app cat shared_prefs/FlutterSecureKeyStorage.
 - [`docs/threat-model.md`](docs/threat-model.md)
 - [`docs/security-review.md`](docs/security-review.md)
 - [`docs/risk-register.md`](docs/risk-register.md)
+- [`docs/reflection.md`](docs/reflection.md)
 - [`docs/ai-log.md`](docs/ai-log.md)
 - [`screenshots/README.md`](screenshots/README.md)

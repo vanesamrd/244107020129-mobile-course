@@ -295,6 +295,7 @@ Praktikum Week 15 melakukan review dan hardening pada aplikasi ini. Laporan leng
 - **`FlutterSecureStorage`** diinisialisasi dengan `AndroidOptions(encryptedSharedPreferences: true)`.
 - **Manifest Android release**: `allowBackup=false`, `fullBackupContent=false`, `usesCleartextTraffic=false`, `networkSecurityConfig`, dan permission `INTERNET` di manifest utama.
 - **Network security config** baru: menolak cleartext dan hanya mempercayai CA sistem (`android/app/src/main/res/xml/network_security_config.xml`).
+- **Higiene secrets**: `.gitignore` mengabaikan `.env`, `key.properties`, `*.jks`, `*.keystore`, dan `google-services.json`.
 - Build release memakai `--obfuscate --split-debug-info=build/symbols`.
 
 ### Hasil pemeriksaan

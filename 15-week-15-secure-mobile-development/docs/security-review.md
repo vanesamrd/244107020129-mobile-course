@@ -27,8 +27,9 @@ Metode : review statis (kode, manifest, dependensi) + uji dinamis pada emulator 
 | SEC-008 | Release masih ditandatangani debug key | Tinggi | M8 | **Terbuka** (R-05) |
 | SEC-009 | `google-services.json` Week 6 ter-track di repo | Rendah–Sedang | M1, M2 | **Observasi** (R-07) |
 | SEC-010 | Clipboard/screenshot layar chat tidak dibatasi | Rendah | M6 | **Diterima** (R-06) |
+| SEC-011 | Higiene secrets belum terpusat di `.gitignore` project | Rendah | M1, M2 | **Diperbaiki** |
 
-Jumlah perbaikan nyata pada kode/konfigurasi: **5** (SEC-001 s.d. SEC-005), ditambah 9 test keamanan baru.
+Jumlah perbaikan nyata pada kode/konfigurasi: **6** (SEC-001 s.d. SEC-005 dan SEC-011), ditambah 9 test keamanan baru.
 
 ---
 
@@ -154,6 +155,18 @@ Jumlah perbaikan nyata pada kode/konfigurasi: **5** (SEC-001 s.d. SEC-005), dita
 | Dampak | Respons AI yang disalin dapat dibaca aplikasi lain; screenshot dapat memuat isi catatan. |
 | Keputusan | **Diterima** karena aksi copy bersifat eksplisit pengguna dan data bukan kredensial. Lihat R-06. |
 | Status | **Diterima** |
+
+### SEC-011 – Higiene secrets belum terpusat
+
+| Field | Isi |
+|---|---|
+| Kategori | M1 Improper Credential Usage, M2 Supply Chain |
+| Lokasi | `.gitignore` project Week 10 |
+| Bukti sebelum | `key.properties` dan `*.jks` hanya diabaikan oleh `android/.gitignore`; `.env` dan `google-services.json` belum tercakup. |
+| Mengapa berbahaya | File konfigurasi lokal atau kredensial dapat ikut ter-commit tanpa sengaja saat pengembangan. |
+| Mitigasi | Menambahkan `.env`, `.env.*`, `key.properties`, `*.jks`, `*.keystore`, dan `google-services.json` ke `.gitignore` project (defense in depth). |
+| Verifikasi | `docs/evidence/secret-scan.txt`: `git check-ignore` menunjukkan `key.properties` dan `*.jks` diabaikan; pemindaian riwayat tidak menemukan key Gemini nyata. |
+| Status | **Diperbaiki** |
 
 ---
 
