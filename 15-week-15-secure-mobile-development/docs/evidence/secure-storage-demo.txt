@@ -1,0 +1,57 @@
+== Storage inventory (debug build, app milik sendiri) ==
+$ adb shell run-as com.codelab.notes_app ls -R .
+.:
+app_flutter
+cache
+code_cache
+databases
+files
+shared_prefs
+
+./app_flutter:
+flutter_assets
+res_timestamp-3-1796558880995
+
+./app_flutter/flutter_assets:
+isolate_snapshot_data
+kernel_blob.bin
+vm_snapshot_data
+
+./cache:
+oat_primary
+
+./cache/oat_primary:
+arm64
+
+./cache/oat_primary/arm64:
+base.art
+
+./code_cache:
+flutter_engine
+
+./code_cache/flutter_engine:
+83675ed27633283e7fc296c8bca22e841224c096
+
+./code_cache/flutter_engine/83675ed27633283e7fc296c8bca22e841224c096:
+skia
+
+./code_cache/flutter_engine/83675ed27633283e7fc296c8bca22e841224c096/skia:
+e9ed4fc9f1544c58d8a9347c1fc9471d8dd7c465
+
+./code_cache/flutter_engine/83675ed27633283e7fc296c8bca22e841224c096/skia/e9ed4fc9f1544c58d8a9347c1fc9471d8dd7c465:
+sksl
+
+== shared_prefs/FlutterSecureStorage.xml ==
+$ adb shell run-as com.codelab.notes_app cat shared_prefs/FlutterSecureStorage.xml
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="AXIPpH94YpimIb8du36IdNBb/Li0JmIpGABsVfUpfT6jgd7t+NrqPoujFQQG1wYsNDSHj6liR8VukRFRmvCEijuzow7pwz7LFvM4NIs2LEb0Jjj1zl4=">AR/a6yXCU1uM+tCJ0jV8yfkMojKh037/D+nYk/mF2TDugMGaaW6k1hUSJg4k3Sgjq+NVdmDZbW/0Szr1fNv3fI8KdgA2a2b7daI6quxDkw==</string>
+    <string name="__androidx_security_crypto_encrypted_prefs_key_keyset__">12a901dfc86a6612fc78a8660f09eb5df14615067d5e0112ef0b53e2fa37e3d1b6f36c04fb97be3351470a1c3d9c633cf24e74a156ec606b524461063d80aed4a74a34e47449ac1285f9740ab9e4b00ea588242c94a6af4299a6e44137482fe583139491a02404c1e51b5ed436815b21302040eb0f9ec06f519348ac704ede2f8fd97b879d42682e3b20cd42cf6e6abdea2ec951c4f2b427ca9bc4d582b24ce6ca4c53f0e446a3c3557750eb1a4408ffc8be9007123c0a30747970652e676f6f676c65617069732e636f6d2f676f6f676c652e63727970746f2e74696e6b2e4165735369764b6579100118ffc8be90072001</string>
+    <string name="__androidx_security_crypto_encrypted_prefs_value_keyset__">128801e654a09f456afab77891cced3ac0f9a078fd4d0f70699ce187a84d2ca238283381efcf2b083f098eba9f0d64ec67464e7157c2d30fd4d5fd618662caa7a64cfb08157b0c52b3aba2e9998b650cb5cd29cddd47d79d092b59c7b95649d654bad02b5184dbedb8b5c4a1972f52b54445e34cae59fc68259156600942aeeb260c43bcc763ca9fb15e461a4408a5d6ebfe01123c0a30747970652e676f6f676c65617069732e636f6d2f676f6f676c652e63727970746f2e74696e6b2e41657347636d4b6579100118a5d6ebfe012001</string>
+</map>
+
+== shared_prefs/FlutterSecureKeyStorage.xml ==
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="VGhpcyBpcyB0aGUga2V5IGZvciBhIHNlY3VyZSBzdG9yYWdlIEFFUyBLZXkK">SCyKQq5GAydNoPN0suR8+fRiVrJb9UbDXpeap3kJd+OqA4Tse/zQUV7ikd7inRRVo4OaR1zjnb7a&#10;CdsDaW5du5vNZgN18vpvSUQQTdl6AZitMuWASRneYztztD1/JxhJGTaAYcm6BvjuJvfqgU9doVxh&#10;9/0Wctzr40PNMezS09B0sJ11WZm/RY74skdk4mPFdaNjlnDcHkPjBgYWsWaeMAe4CVifnuSaDybr&#10;BmZDLLj4zieaSc6t+QxrRdtZm/7DoBGETaDWVsKS0wgg5zifls04yYS3Biwa3FFe5YLoPxLezNqT&#10;lreFYy27k3O5FzWiUMCDYX5ZdcLGr65ppVqnUg==&#10;    </string>
+</map>

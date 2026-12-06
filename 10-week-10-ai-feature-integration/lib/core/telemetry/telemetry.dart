@@ -5,6 +5,8 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 
+import '../security/redaction.dart';
+
 class TelemetryEvents {
   const TelemetryEvents._();
 
@@ -51,7 +53,9 @@ class FirebaseTelemetry implements Telemetry {
     try {
       await _analytics.logEvent(name: name, parameters: parameters);
     } catch (error) {
-      debugPrint('Telemetry: gagal mencatat event "$name" ($error).');
+      debugPrint(
+        'Telemetry: gagal mencatat event "$name" (${redactSensitive(error.toString())}).',
+      );
     }
   }
 
@@ -62,9 +66,14 @@ class FirebaseTelemetry implements Telemetry {
     bool fatal = false,
   }) async {
     try {
-      await _crashlytics.recordError(error, stack, fatal: fatal);
+      // Redaksi dilakukan sebelum error dikirim ke Crashlytics agar pesan
+      // exception yang tidak sengaja memuat token/data pribadi tidak bocor.
+      final safeError = StateError(redactSensitive(error.toString()));
+      await _crashlytics.recordError(safeError, stack, fatal: fatal);
     } catch (reportError) {
-      debugPrint('Telemetry: gagal mengirim error ($reportError).');
+      debugPrint(
+        'Telemetry: gagal mengirim error (${redactSensitive(reportError.toString())}).',
+      );
     }
   }
 }

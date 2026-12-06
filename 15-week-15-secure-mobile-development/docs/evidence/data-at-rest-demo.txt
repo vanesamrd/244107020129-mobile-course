@@ -1,0 +1,11 @@
+== Bukti: nilai API key uji TIDAK muncul sebagai plaintext ==
+$ adb shell run-as com.codelab.notes_app cat shared_prefs/FlutterSecureStorage.xml | grep -c '[FAKE_TEST_KEY]'
+0
+
+== Bukti: catatan di SQLite tersimpan plaintext (app-private) ==
+$ sqlite3 notes.db 'select id,title,body from notes;'
+1|Catatan beta 1.0.1|
+
+Catatan: database berada di sandbox aplikasi (run-as) dan hanya dapat
+dibaca pada perangkat debug/root. Ini risiko sisa yang diterima dan
+dicatat pada docs/risk-register.md.

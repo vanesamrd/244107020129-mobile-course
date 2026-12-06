@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network security configuration for Notes App.
+
+  - Cleartext (HTTP) traffic is denied for the whole application.
+  - Only system-trusted CAs are accepted; user-installed CAs are not trusted
+    in release builds, which raises the bar for man-in-the-middle attempts.
+
+  Certificate pinning is intentionally NOT configured here yet. Pinning must be
+  added only with a controlled rotation plan and a backup pin; see
+  docs/security-review.md and docs/risk-register.md.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>

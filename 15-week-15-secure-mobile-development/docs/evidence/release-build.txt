@@ -1,0 +1,11 @@
+== flutter build apk --release --obfuscate --split-debug-info=build/symbols ==
+APK: build/app/outputs/flutter-apk/app-release.apk
+-rw-r--r--@ 1 vanesshh  staff    47M Dec  6 19:03 build/app/outputs/flutter-apk/app-release.apk
+
+SHA-256:
+f8af764cb9b30372dfdd2f4387ceaf13a3daece69ce18f1ab1b924b8dec900c2  build/app/outputs/flutter-apk/app-release.apk
+
+Symbol files (for de-obfuscating production stack traces):
+app.android-arm.symbols
+app.android-arm64.symbols
+app.android-x64.symbols

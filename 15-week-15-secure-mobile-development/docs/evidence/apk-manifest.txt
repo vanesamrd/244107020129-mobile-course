@@ -1,0 +1,7 @@
+== aapt2 dump xmltree app-release.apk --file AndroidManifest.xml (filtered) ==
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.permission.INTERNET" (Raw: "android.permission.INTERNET")
+        A: http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=false
+        A: http://schemas.android.com/apk/res/android:usesCleartextTraffic(0x010104ec)=false
+        A: http://schemas.android.com/apk/res/android:networkSecurityConfig(0x01010527)=@0x7f100000
+
+(debuggable tidak muncul = tidak aktif pada manifest release)

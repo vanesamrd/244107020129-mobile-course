@@ -1,8 +1,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Aplikasi membutuhkan internet untuk memanggil Gemini API.
+         Permission dideklarasikan di manifest utama agar build release
+         (yang tidak memakai manifest debug/profile) tetap berfungsi. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="notes_app"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config">
         <activity
             android:name=".MainActivity"
             android:exported="true"

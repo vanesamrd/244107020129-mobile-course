@@ -1,0 +1,6 @@
+# Copy this file to android/key.properties and fill in real values.
+# Never commit key.properties or the keystore file.
+storePassword=change-me
+keyPassword=change-me
+keyAlias=upload
+storeFile=upload-keystore.jks

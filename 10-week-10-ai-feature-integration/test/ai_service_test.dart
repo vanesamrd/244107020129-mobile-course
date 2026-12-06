@@ -238,4 +238,95 @@ void main() {
       },
     );
   });
+
+  group('Security hardening –', () {
+    const successBody = {
+      'candidates': [
+        {
+          'content': {
+            'parts': [
+              {'text': 'Halo juga!'},
+            ],
+          },
+        },
+      ],
+    };
+
+    test('ask mengirim API key lewat header, bukan query string', () async {
+      when(
+        () => mockStorage.read(key: AiService.apiKeyStorageKey),
+      ).thenAnswer((_) async => 'AIzaSyFakeKey123');
+
+      Uri? capturedUri;
+      Map<String, String>? capturedHeaders;
+
+      when(
+        () => mockClient.post(
+          any(),
+          headers: any(named: 'headers'),
+          body: any(named: 'body'),
+        ),
+      ).thenAnswer((invocation) async {
+        capturedUri = invocation.positionalArguments[0] as Uri;
+        capturedHeaders =
+            invocation.namedArguments[#headers] as Map<String, String>;
+        return http.Response(jsonEncode(successBody), 200);
+      });
+
+      await aiService.ask('Halo');
+
+      expect(capturedUri, isNotNull);
+      expect(capturedUri!.queryParameters.containsKey('key'), isFalse);
+      expect(capturedUri.toString(), isNot(contains('AIzaSyFakeKey123')));
+      expect(capturedHeaders?['x-goog-api-key'], 'AIzaSyFakeKey123');
+      expect(capturedHeaders?['Content-Type'], 'application/json');
+    });
+
+    test('testApiKey memakai key sementara tanpa menyimpannya', () async {
+      Map<String, String>? capturedHeaders;
+
+      when(
+        () => mockClient.post(
+          any(),
+          headers: any(named: 'headers'),
+          body: any(named: 'body'),
+        ),
+      ).thenAnswer((invocation) async {
+        capturedHeaders =
+            invocation.namedArguments[#headers] as Map<String, String>;
+        return http.Response(jsonEncode(successBody), 200);
+      });
+
+      final result = await aiService.testApiKey('  AIzaTestOnlyKey  ');
+
+      expect(result, 'Halo juga!');
+      expect(capturedHeaders?['x-goog-api-key'], 'AIzaTestOnlyKey');
+      verifyNever(
+        () => mockStorage.write(
+          key: AiService.apiKeyStorageKey,
+          value: 'AIzaTestOnlyKey',
+        ),
+      );
+    });
+
+    test('testApiKey menolak key kosong tanpa memanggil jaringan', () async {
+      expect(
+        () => aiService.testApiKey('   '),
+        throwsA(
+          isA<AiServiceException>().having(
+            (e) => e.statusCode,
+            'statusCode',
+            401,
+          ),
+        ),
+      );
+      verifyNever(
+        () => mockClient.post(
+          any(),
+          headers: any(named: 'headers'),
+          body: any(named: 'body'),
+        ),
+      );
+    });
+  });
 }

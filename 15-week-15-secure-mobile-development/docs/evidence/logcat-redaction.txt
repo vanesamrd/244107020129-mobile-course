@@ -1,0 +1,8 @@
+== Bukti: API key uji tidak muncul di logcat aplikasi ==
+Langkah: logcat dibersihkan, aplikasi dibuka ulang, layar Pengaturan API Key
+dibuka (membaca key dari secure storage), lalu logcat diperiksa.
+$ adb logcat -d | grep -c '[FAKE_TEST_KEY]'
+0
+
+Jika ada baris 'adbd ... input text', itu berasal dari perintah adb otomatis
+saat demo, bukan dari kode aplikasi. Pada pemeriksaan ini nilainya 0.

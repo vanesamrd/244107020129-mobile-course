@@ -235,8 +235,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                         'Menguji koneksi ke Gemini API...';
                                   });
                                   try {
-                                    await aiService.saveApiKey(key);
-                                    await aiService.ask('Halo');
+                                    await aiService.testApiKey(key);
                                     setSheetState(() {
                                       isTesting = false;
                                       statusMessage =

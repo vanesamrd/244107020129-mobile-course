@@ -266,6 +266,8 @@ Praktikum Week 14 tetap memakai aplikasi ini sebagai satu-satunya sumber kode. F
   - Judul, isi catatan, ID, email, token, dan API key tidak dikirim.
 - Memperbaiki overflow `EmptyStateWidget` pada layar pendek dengan `SingleChildScrollView`.
 - `analysis_options.yaml` mengecualikan `build/**` dari analyzer.
+- Menambahkan template release signing: `android/key.properties.example`, pembacaan `key.properties` di `android/app/build.gradle.kts`, dan fallback debug bila file tersebut belum ada.
+- CI mendukung signing dari secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`, dan `ANDROID_KEY_ALIAS`.
 
 ### Hasil pemeriksaan
 - `flutter analyze --fatal-infos`: **No issues found**.
@@ -279,3 +281,31 @@ Praktikum Week 14 tetap memakai aplikasi ini sebagai satu-satunya sumber kode. F
 - Project Firebase dan akses Play Console tidak tersedia, sehingga dashboard Crashlytics/Analytics belum diverifikasi dan distribusi eksternal belum dilakukan.
 - Build masih memakai **debug signing**.
 - Laporan lengkap: [`../14-week-14-deployment-monitoring/docs/release-report.md`](../14-week-14-deployment-monitoring/docs/release-report.md).
+
+---
+
+## 10. Hardening Keamanan Week 15 – Secure Mobile Development
+
+Praktikum Week 15 melakukan review dan hardening pada aplikasi ini. Laporan lengkap ada di [`../15-week-15-secure-mobile-development/README.md`](../15-week-15-secure-mobile-development/README.md).
+
+### Perubahan keamanan
+- **API key Gemini dipindahkan dari query string URL ke header `x-goog-api-key`** (`lib/ai/ai_service.dart`), agar tidak bocor lewat log URL/proxy.
+- **Redaksi log/error terpusat** (`lib/core/security/redaction.dart`) untuk Google API key, bearer/JWT, pasangan `key=value` sensitif, email, NIK, dan nomor telepon. Dipakai sebelum `debugPrint`, Crashlytics, dan pada pesan error AI.
+- **`AiService.testApiKey()`**: tombol "Tes Koneksi" menguji key tanpa menyimpannya. Key hanya disimpan saat pengguna menekan "Simpan".
+- **`FlutterSecureStorage`** diinisialisasi dengan `AndroidOptions(encryptedSharedPreferences: true)`.
+- **Manifest Android release**: `allowBackup=false`, `fullBackupContent=false`, `usesCleartextTraffic=false`, `networkSecurityConfig`, dan permission `INTERNET` di manifest utama.
+- **Network security config** baru: menolak cleartext dan hanya mempercayai CA sistem (`android/app/src/main/res/xml/network_security_config.xml`).
+- Build release memakai `--obfuscate --split-debug-info=build/symbols`.
+
+### Hasil pemeriksaan
+- `flutter analyze --fatal-infos`: **No issues found**.
+- `flutter test`: **60 lulus** (51 test lama + 9 test keamanan baru).
+- `flutter build apk --release --obfuscate --split-debug-info=build/symbols`: berhasil.
+- Verifikasi `aapt2` pada APK release: `allowBackup=false`, `usesCleartextTraffic=false`, `networkSecurityConfig` aktif, `INTERNET` ada, `debuggable` tidak ada.
+- Demo secure storage di emulator: nilai key uji tidak muncul plaintext; key name ikut terenkripsi; tidak muncul di logcat aplikasi.
+
+### Risiko sisa
+- Catatan masih plaintext di SQLite app-private (diterima, `R-01`).
+- Certificate pinning belum diterapkan (ditunda, `R-04`).
+- Release masih debug signing (terbuka, `R-05`).
+- Detail: [`../15-week-15-secure-mobile-development/docs/risk-register.md`](../15-week-15-secure-mobile-development/docs/risk-register.md).

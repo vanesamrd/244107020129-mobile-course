@@ -6,6 +6,8 @@ import 'dart:convert';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
+import '../core/security/redaction.dart';
+
 class AiServiceException implements Exception {
   final String message;
   final int? statusCode;
@@ -28,7 +30,11 @@ class AiService {
     FlutterSecureStorage? storage,
     http.Client? httpClient,
     this.model = defaultModel,
-  }) : _storage = storage ?? const FlutterSecureStorage(),
+  }) : _storage =
+           storage ??
+           const FlutterSecureStorage(
+             aOptions: AndroidOptions(encryptedSharedPreferences: true),
+           ),
        _client = httpClient ?? http.Client();
 
   String get _apiUrl =>
@@ -110,10 +116,46 @@ class AiService {
       );
     }
 
-    // Melindungi privasi dengan sanitasi input
-    final safeQuestion = sanitizeInput(trimmed);
+    return _generate(
+      trimmed,
+      apiKey: apiKey,
+      systemPrompt: systemPrompt,
+      timeout: timeout,
+    );
+  }
 
-    final uri = Uri.parse('$_apiUrl?key=$apiKey');
+  /// Menguji API key tanpa menyimpannya ke secure storage.
+  ///
+  /// Dipakai oleh tombol "Tes Koneksi" agar key yang tidak valid tidak pernah
+  /// tersimpan. Key baru hanya disimpan saat pengguna menekan "Simpan".
+  Future<String> testApiKey(
+    String apiKey, {
+    String systemPrompt = defaultSystemPrompt,
+    Duration timeout = const Duration(seconds: 25),
+  }) async {
+    final trimmedKey = apiKey.trim();
+    if (trimmedKey.isEmpty) {
+      throw AiServiceException('API key tidak boleh kosong.', 401);
+    }
+
+    return _generate(
+      'Halo',
+      apiKey: trimmedKey,
+      systemPrompt: systemPrompt,
+      timeout: timeout,
+    );
+  }
+
+  Future<String> _generate(
+    String question, {
+    required String apiKey,
+    required String systemPrompt,
+    required Duration timeout,
+  }) async {
+    // Melindungi privasi dengan sanitasi input
+    final safeQuestion = sanitizeInput(question);
+
+    final uri = Uri.parse(_apiUrl);
 
     final requestBody = jsonEncode({
       'systemInstruction': {
@@ -136,7 +178,12 @@ class AiService {
       final response = await _client
           .post(
             uri,
-            headers: {'Content-Type': 'application/json'},
+            headers: {
+              'Content-Type': 'application/json',
+              // API key dikirim melalui header, bukan query string, agar tidak
+              // tercatat pada log URL, proxy, atau riwayat jaringan.
+              'x-goog-api-key': apiKey,
+            },
             body: requestBody,
           )
           .timeout(timeout);
@@ -187,13 +234,13 @@ class AiService {
       );
     } on http.ClientException catch (e) {
       throw AiServiceException(
-        'Kendala jaringan: ${e.message}. Pastikan perangkat terhubung internet.',
+        'Kendala jaringan: ${redactSensitive(e.message)}. Pastikan perangkat terhubung internet.',
       );
     } on AiServiceException {
       rethrow;
     } catch (e) {
       throw AiServiceException(
-        'Terjadi kesalahan saat memproses respons AI: $e',
+        'Terjadi kesalahan saat memproses respons AI: ${redactSensitive(e.toString())}',
       );
     }
   }

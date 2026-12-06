@@ -1,0 +1,10 @@
+== grep indikasi nilai sensitif di lib/ ==
+lib/core/security/redaction.dart:16:  r'\b(api[_-]?key|access[_-]?token|refresh[_-]?token|token|secret|password|passwd)\b\s*[=:]\s*[^\s&,;]+',
+lib/core/security/redaction.dart:23:/// Masks common secret and personal-data patterns in [input].
+lib/core/security/redaction.dart:26:/// make arbitrary payloads safe: never log raw tokens or personal data in the
+lib/core/telemetry/telemetry.dart:70:      // exception yang tidak sengaja memuat token/data pribadi tidak bocor.
+lib/ai/ai_service.dart:27:  static const String apiKeyStorageKey = 'ai_api_key';
+lib/ai/ai_service.dart:185:              'x-goog-api-key': apiKey,
+
+Catatan: hasil di atas adalah nama konstanta/parameter dan teks UI;
+tidak ada nilai rahasia nyata yang tertanam di kode sumber.
